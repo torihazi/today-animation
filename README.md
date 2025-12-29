@@ -1,16 +1,87 @@
-# React + Vite
+# Today Animation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+今日の日付を美しくアニメーション表示する React アプリケーションです。
 
-Currently, two official plugins are available:
+## 概要
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+このプロジェクトは、今日の日付（2025 年 12 月 28 日）を 1 ページ丸々使って、シックでキラキラしたアニメーション効果で表示する簡易アプリケーションです。
 
-## React Compiler
+### 特徴
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **横並びレイアウト**: 年/月/日を横並びで表示
+- **鏡文字表示**: 写真で撮ったときに通常の文字として見えるように左右反転表示
+- **キラキラアニメーション**: 30 個のキラキラパーティクルがランダムに浮遊
+- **シックなデザイン**: ダークな背景に太字の白文字で見やすく表示
+- **段階的アニメーション**: 年・月・日が順番にフェードイン表示
 
-## Expanding the ESLint configuration
+## 使い方
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### セットアップ
+
+1. 依存関係をインストール:
+
+```bash
+npm install
+```
+
+### 開発サーバーの起動
+
+開発サーバーを起動してブラウザで確認:
+
+```bash
+npm run dev
+```
+
+ブラウザで `http://localhost:5173` にアクセスすると、日付がアニメーション表示されます。
+
+### ビルド
+
+本番用にビルド:
+
+```bash
+npm run build
+```
+
+### プレビュー
+
+ビルドしたアプリをプレビュー:
+
+```bash
+npm run preview
+```
+
+## 技術スタック
+
+- **React 19.2.0**: UI ライブラリ
+- **Vite 7.2.4**: ビルドツール
+- **CSS3**: アニメーションとスタイリング
+
+## プロジェクト構造
+
+```
+today-animation/
+├── src/
+│   ├── App.jsx          # メインコンポーネント
+│   ├── App.css          # スタイルとアニメーション
+│   ├── index.css        # グローバルスタイル
+│   └── main.jsx         # エントリーポイント
+├── public/              # 静的ファイル
+├── package.json         # 依存関係とスクリプト
+└── README.md           # このファイル
+```
+
+## カスタマイズ
+
+日付を変更する場合は、`src/App.jsx` の以下の部分を編集してください:
+
+```jsx
+<span className="number">2025</span>  // 年
+<span className="number">12</span>    // 月
+<span className="number">28</span>    // 日
+```
+
+スタイルやアニメーションを変更する場合は、`src/App.css` を編集してください。
+
+## ライセンス
+
+このプロジェクトは個人利用向けです。
